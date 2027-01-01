@@ -129,9 +129,11 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .day-chip.active b,.day-chip.is-today b{color:inherit}.day-chip:not(.active) b{color:var(--ink)}
 .day-chip s{width:22px;height:5px;border-radius:3px;background:var(--minor-on)}.day-chip s.exam{background:var(--ai-on)}.day-chip s.over,.day-chip s.new{background:var(--soft)}
 .day-head small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--soft);white-space:nowrap}
-#soon{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:14px;padding:10px 16px 10px 14px;border-radius:18px;background:var(--field);text-align:left;font-size:14px;line-height:1.3;color:var(--soft)}
-#soon svg{width:22px;flex:none;color:var(--ink)}#soon span{flex:1}#soon span b{display:block;color:var(--ink);font-size:15px}
-#soon em{flex:none;font-style:normal;font-weight:600;color:var(--ai-ink)}
+#notes-title{font-size:15px;font-weight:600;color:var(--soft);margin:18px 4px 0}
+#today-academic{margin-top:14px;padding:12px 16px;border-radius:16px;background:#ffffff1f}
+#today-academic span{font-size:14px;font-weight:600;color:var(--sun)}#today-academic ul{list-style:none;padding:0;font-weight:600}#today-academic li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:4px}#today-academic small{font-size:14px;font-weight:500;color:#d3e5e4}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:24px;background:var(--field)}
+.tabs button{min-height:44px;border-radius:20px;font-weight:600;font-size:15px;color:var(--soft)}.tabs [aria-selected=true]{background:var(--ink);color:var(--ground)}
 #day-notes{list-style:none;padding:0;margin-top:8px;display:grid;gap:6px}
 #day-notes li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:11px 16px;border-radius:16px;background:var(--cdc);color:var(--cdc-ink);font-size:15px}
 #day-notes li.exam{background:var(--ai);color:var(--ai-ink)}#day-notes li.holiday{background:var(--minor);color:var(--minor-ink)}
@@ -151,6 +153,17 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #calendar-list b{display:block;line-height:1.3}#calendar-list span{font-size:14px;color:var(--soft)}
 .query{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;width:100%;min-height:56px;align-items:center;margin-top:24px;padding:14px 4px 0;border-top:1px solid var(--line);text-align:left;font-size:15px}
 .query span{color:var(--ai-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+#open-attendance{font-size:15px;font-weight:700;letter-spacing:-.02em}
+#attendance-list{display:grid;gap:18px}#attendance-list h3{font-size:16px;color:var(--soft);font-weight:600;margin-bottom:8px}#attendance-list ul{list-style:none;padding:0;display:grid;gap:8px}
+#attendance-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border-radius:20px;background:var(--c);color:var(--k)}
+#attendance-list li b{display:block;font-size:17px;line-height:1.25;margin-bottom:3px}#attendance-list li span{display:block;font-size:14px}
+#attendance-list li p{flex:none;text-align:right;font-size:13px;line-height:1.2}#attendance-list strong{display:block;font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ask{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ask{text-wrap:balance}.ask img.ready{opacity:1}
+.ask img{flex:none;display:block;opacity:0;transition:opacity .25s;width:76px;height:84px;margin:-6px 8px -6px 0}
+#attendance-list .basis{font-size:14px;color:var(--soft)}
+@media(max-width:400px){.bar{gap:8px}}@media(max-width:374px){.brand span{display:none}}@media(max-width:350px){.bar{gap:5px;padding-inline:12px}.brand h1{font-size:17px}}
 
 /* Sheets */
 .modal-overlay{position:fixed;inset:0;z-index:20;background:#04121ab3;display:none;align-items:flex-end;justify-content:center}
@@ -290,7 +303,11 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <header class="hero" id="hero">
     <svg class="stars" id="sky-stars" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="bar">
-      <div class="brand"><h1>Timetable</h1><span>Mechanical, Semester 6</span></div>
+      <div class="brand"><h1>Timetable</h1><span>Mechanical, Sem 6</span></div>
+      <button class="round" id="open-attendance" aria-label="80% attendance: classes you can skip">80%</button>
+      <button class="round" id="open-dates" aria-label="Holidays and academic calendar">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      </button>
       <button class="round" onclick="openCreatorQueryModal()" aria-label="Got a query? DM me">
         <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.4A8 8 0 1 1 21 12Z"/></svg>
       </button>
@@ -324,6 +341,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
         <span>Next</span>
         <div><b id="live-next-headline"></b><span id="live-next-subtext"></span></div>
       </div>
+      <div id="today-academic" hidden><span>Today in the academic calendar</span><ul></ul></div>
     </section>
   </header>
 
@@ -334,7 +352,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
       <span id="day-span"></span>
     </div>
     <p class="mine"><b><span id="badge-div"></span>, <span id="badge-group"></span></b><span id="badge-elective"></span></p>
-    <button id="soon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Coming up<b id="soon-text"></b></span><em>All dates</em></button>
+    <h3 id="notes-title" hidden></h3>
     <ul id="day-notes" hidden></ul>
     <div id="mobile-cards-view"></div>
     <button class="query" onclick="openCreatorQueryModal()"><b>Spotted a wrong slot?</b><span>Got a query? DM me</span></button>
@@ -353,7 +371,17 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="calendar-title">
     <div class="sheet-header"><div><h2 id="calendar-title">Holidays and dates</h2><span>From the university's calendar. Dates can change.</span></div>
       <button class="sheet-close-btn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div id="calendar-list"></div>
+    <div class="tabs" role="tablist" aria-labelledby="calendar-title"><button role="tab" id="tab-holidays" aria-controls="calendar-list">Holidays</button><button role="tab" id="tab-academic" aria-controls="calendar-list">Academic calendar</button></div>
+    <div id="calendar-list" role="tabpanel"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="attendance-modal">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="attendance-title">
+    <div class="sheet-header"><div><h2 id="attendance-title">80% attendance</h2><span>Keep at least 80% in each subject</span></div>
+      <button class="sheet-close-btn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h3 class="ask">How many classes can you skip? <img id="skip-cat" width="76" height="84" alt="😎"></h3>
+    <div id="attendance-list"></div>
   </div>
 </div>
 
@@ -2706,6 +2734,7 @@ const schedules = {
         let deferredAndroidPrompt = null;
         let loggedInStudent = null;
         let studentElectives = [];
+        let studentMinor = null; // "yes", "no", or null until the student answers
 
         // Extract student first name cleanly
         function getFirstName(fullName) {
@@ -2823,6 +2852,7 @@ const schedules = {
         // ── Electives: chosen by the student, saved on this device per roll number ──
         let pickerStudent = null;
         let pickerIsFirstLogin = false;
+        let pickerMinorOnly = false;
 
         function electivesStorageKey(student) {
             return `mech_sem${SEMESTER}_electives_${student.roll}`;
@@ -2839,22 +2869,70 @@ const schedules = {
             return valid ? saved : [];
         }
 
-        // Opens the timetable, asking for electives first when none are saved
+        // ── Minor: the sheets hold a slot for it, but not every student takes one ──
+        const ASKS_MINOR = false;
+
+function minorStorageKey(student) {
+            return `mech_sem${SEMESTER}_minor_${student.roll}`;
+        }
+
+        // "yes" or "no" as saved by the student, or null when not answered yet
+        function loadMinor(student) {
+            const saved = localStorage.getItem(minorStorageKey(student));
+            return ["yes", "no"].includes(saved) ? saved : null;
+        }
+
+        function hasAllChoices(student) {
+            return loadElectives(student).length > 0 && (!ASKS_MINOR || loadMinor(student) !== null);
+        }
+
+        // Opens the timetable, asking first for any choice that is not saved yet
         function openStudent(student, isFirstTimeLogin) {
-            if (loadElectives(student).length) {
+            if (hasAllChoices(student)) {
                 applyStudentProfile(student, isFirstTimeLogin);
             } else {
                 showElectivePicker(student, isFirstTimeLogin);
             }
         }
 
+        // Adds one radio row to the picker and returns its two text lines
+        function addPickerOption(group, radioName, value, checked) {
+            const row = document.createElement("label");
+            row.className = "elective-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = radioName;
+            radio.value = value;
+            radio.checked = checked;
+            radio.addEventListener("change", updateElectivePicker);
+            const text = document.createElement("span");
+            const name = document.createElement("span");
+            name.className = "elective-name";
+            const note = document.createElement("span");
+            note.className = "elective-note";
+            text.append(name, note);
+            row.append(radio, text);
+            group.appendChild(row);
+            return { name, note };
+        }
+
         function showElectivePicker(student, isFirstTimeLogin) {
             pickerStudent = student;
             pickerIsFirstLogin = isFirstTimeLogin;
             const chosen = loadElectives(student);
+            const complete = hasAllChoices(student);
+            // Students who saved their electives before the minor question was added are asked only that
+            pickerMinorOnly = chosen.length > 0 && !complete;
+            const title = document.getElementById("elective-title");
+            const intro = title.nextElementSibling;
+            title.dataset.text ||= title.textContent;
+            intro.dataset.text ||= intro.textContent;
+            title.innerText = pickerMinorOnly ? "One more question" : title.dataset.text;
+            intro.innerText = pickerMinorOnly ? "Your electives are saved. You can change your answer later from your profile." : intro.dataset.text;
+            if (ASKS_MINOR) document.getElementById("elective-save-btn").innerText = "Save";
             const list = document.getElementById("elective-options");
             list.innerHTML = "";
-            for (const set of ELECTIVE_SETS) {
+            for (const set of pickerMinorOnly ? [] : ELECTIVE_SETS) {
                 const group = document.createElement("fieldset");
                 group.className = "elective-set";
                 const legend = document.createElement("legend");
@@ -2863,52 +2941,61 @@ const schedules = {
                 group.appendChild(legend);
                 for (const [key, elective] of Object.entries(electives)) {
                     if (elective.set !== set) continue;
-                    const row = document.createElement("label");
-                    row.className = "elective-option";
-                    const radio = document.createElement("input");
-                    radio.type = "radio";
-                    radio.name = `elective-set-${set}`;
-                    radio.value = key;
-                    radio.checked = chosen.includes(key);
-                    radio.addEventListener("change", updateElectivePicker);
-                    const text = document.createElement("span");
-                    const name = document.createElement("span");
-                    name.className = "elective-name";
+                    const { name, note } = addPickerOption(group, `elective-set-${set}`, key, chosen.includes(key));
                     name.innerText = elective.name;
-                    const note = document.createElement("span");
-                    note.className = "elective-note";
                     note.innerText = elective.note;
-                    text.append(name, note);
-                    row.append(radio, text);
-                    group.appendChild(row);
                 }
                 list.appendChild(group);
             }
-            document.getElementById("elective-back-btn").innerText = chosen.length ? "Cancel" : "Use a different roll number";
+            if (ASKS_MINOR) {
+                const group = document.createElement("fieldset");
+                group.className = "elective-set";
+                const legend = document.createElement("legend");
+                legend.className = "login-input-label";
+                legend.innerText = "Do you take a minor?";
+                group.appendChild(legend);
+                const saved = loadMinor(student);
+                const yes = addPickerOption(group, "minor-choice", "yes", saved === "yes");
+                yes.name.innerText = "Yes, I take a minor";
+                yes.note.innerText = "Shows the 8:00 AM minor class";
+                const no = addPickerOption(group, "minor-choice", "no", saved === "no");
+                no.name.innerText = "No minor";
+                no.note.innerText = "Leaves it out of your timetable";
+                list.appendChild(group);
+            }
+            document.getElementById("elective-back-btn").innerText = complete ? "Cancel" : "Use a different roll number";
             updateElectivePicker();
             document.getElementById("elective-modal").classList.remove("hidden");
         }
 
         function pickedElectives() {
-            return [...document.querySelectorAll("#elective-options input:checked")].map(box => box.value);
+            return [...document.querySelectorAll('#elective-options input[name^="elective-set-"]:checked')].map(box => box.value);
+        }
+
+        function pickedMinor() {
+            return document.querySelector('#elective-options input[name="minor-choice"]:checked')?.value;
+        }
+
+        function pickerIsComplete() {
+            return (pickerMinorOnly || pickedElectives().length === ELECTIVE_SETS.length) && (!ASKS_MINOR || !!pickedMinor());
         }
 
         function updateElectivePicker() {
-            document.getElementById("elective-save-btn").disabled = pickedElectives().length !== ELECTIVE_SETS.length;
+            document.getElementById("elective-save-btn").disabled = !pickerIsComplete();
         }
 
         function saveElectivesAction() {
-            const picked = pickedElectives();
-            if (picked.length !== ELECTIVE_SETS.length) return;
-            localStorage.setItem(electivesStorageKey(pickerStudent), JSON.stringify(picked));
+            if (!pickerIsComplete()) return;
+            if (!pickerMinorOnly) localStorage.setItem(electivesStorageKey(pickerStudent), JSON.stringify(pickedElectives()));
+            if (ASKS_MINOR) localStorage.setItem(minorStorageKey(pickerStudent), pickedMinor());
             document.getElementById("elective-modal").classList.add("hidden");
             applyStudentProfile(pickerStudent, pickerIsFirstLogin);
         }
 
-        // Cancel a change, or go back to the roll number when nothing is saved yet
+        // Cancel a change, or go back to the roll number when a choice is still missing
         function leaveElectivePicker() {
             document.getElementById("elective-modal").classList.add("hidden");
-            if (!loadElectives(pickerStudent).length) {
+            if (!hasAllChoices(pickerStudent)) {
                 localStorage.removeItem("mech_user_roll");
                 showLoginModal();
             }
@@ -2923,6 +3010,7 @@ const schedules = {
         function applyStudentProfile(student, isFirstTimeLogin) {
             loggedInStudent = student;
             studentElectives = loadElectives(student);
+            studentMinor = loadMinor(student);
             const electiveText = studentElectives.filter(key => !electives[key].none).map(key => electives[key].name).join(" · ");
 
             // Set hidden selects for internal timetable engine
@@ -2983,6 +3071,10 @@ const schedules = {
                     <span class="detail-label">Elective & Minor</span>
                     <span class="detail-value">${studentElectives.map(key => electives[key].none ? "No minor" : electives[key].name).join("<br>")}</span>
                 </div>
+                ${ASKS_MINOR ? `<div class="detail-card">
+                    <span class="detail-label">Minor</span>
+                    <span class="detail-value">${studentMinor === "yes" ? "Yes" : "No minor"}</span>
+                </div>` : ""}
                 <div class="dark-toggle-row" onclick="toggleDarkMode()">
                     <div style="display: flex; flex-direction: column; gap: 0.15rem;">
                         <span style="font-size: 0.88rem; font-weight: 700;" class="dark-toggle-title">Theme Mode</span>
@@ -3121,11 +3213,11 @@ function onDivisionChange() {
             return key ? daySched[key] : null;
         }
 
-        // A day's classes for one group, with the student's electives added
+        // A day's classes for one group, with the student's electives added and the minor left out for those without one
         function getDaySchedule(division, group, day, chosen) {
             const core = schedules["div" + division][group][day];
             if (!core) return null;
-            const merged = { ...core };
+            const merged = Object.fromEntries(Object.entries(core).filter(([, cell]) => cell.type !== "minor" || studentMinor !== "no"));
             for (const key of chosen) {
                 for (const x of electives[key].sessions) {
                     if (x.day !== day) continue;
@@ -3353,7 +3445,11 @@ function onDivisionChange() {
             const nextLine = nextClassMatch ? `Next class starts at ${nextStart}.` : "No more lectures today.";
 
             // 1. Check if before first class
-            if (currentMinutes < 480) {
+            const firstClass = SLOTS.find(range => {
+                const cell = range.breakType ? null : getCell(daySched, range.slot);
+                return cell && !isLunchCell(cell);
+            });
+            if (currentMinutes < (firstClass ? firstClass.start : 480)) {
                 headline.innerHTML = nextClassMatch ? `🌅 Morning — Classes Start at ${nextStart}` : "🌅 Morning — No Classes Today";
                 subtext.innerText = nextClassMatch ? `First lecture for Div ${division} (${group}): ${nextTitle} at ${nextStart}.` : `No lectures scheduled for Div ${division} (${group}) today.`;
                 return;
@@ -3748,6 +3844,7 @@ const BREAKS = [['2026-12-28', '2027-01-01', 'Winter break'], ['2027-05-31', '20
 // First day, last day, name, kind. "from" marks dates the calendar gives as "onwards": it names no last day, so the app shows them for that week.
 const DATES = [
   ['2027-01-04', '2027-01-04', 'Semester 6 classes start', 'event'],
+  ['2027-01-26', '2027-01-26', 'Republic Day celebration', 'event'],
   ['2027-01-29', '2027-01-29', 'Attendance Review 1', 'event'],
   ['2027-02-01', '2027-02-05', 'Internal Assessment 1', 'exam'],
   ['2027-02-01', '2027-02-05', 'CP / MP Review 1', 'exam'],
@@ -3791,29 +3888,35 @@ function dateRange([from, to, , , open]) {
   return open ? `From ${shortDate(a)}` : from === to ? shortDate(a) : a.getMonth() === b.getMonth() ? `${a.getDate()} to ${shortDate(b)}` : `${shortDate(a)} to ${shortDate(b)}`;
 }
 
+// The next exams starting within some days of d, as a sentence
+function examLine(d, days) {
+  const x = DATES.find(x => x[2].endsWith('exams') && x[0] > isoDay(d) && x[0] <= isoDay(addDays(d, days)));
+  return x ? `${x[2]} start on ${weekdayOf(fromIso(x[0]))}, ${longDate(fromIso(x[0]))}.` : '';
+}
+
 // What the university calendar says about a day: why there are no classes (off), and anything else on that day (notes)
 function calendarDay(d) {
   const iso = isoDay(d), weekend = d.getDay() === 0 || d.getDay() === 6, holiday = HOLIDAYS[iso];
   const pause = BREAKS.find(b => iso >= b[0] && iso <= b[1]), notes = DATES.filter(x => iso >= x[0] && iso <= x[1]);
   let off = null;
   if (holiday && !weekend) off = { kind: 'holiday', label: 'Holiday', title: holiday, text: 'The university is closed.' };
-  else if (pause) off = { kind: 'break', label: 'Break', title: pause[2], text: iso === pause[1] ? '' : `The break runs until ${longDate(fromIso(pause[1]))}.` };
+  else if (pause) off = { kind: 'break', label: 'Break', title: pause[2], text: [iso === pause[1] ? '' : `The break runs until ${longDate(fromIso(pause[1]))}.`, iso > TERM.end ? `The next semester starts on ${longDate(fromIso(TERM.next))}.` : ''].filter(Boolean).join(' ') };
   else if (iso < TERM.start) off = weekend ? { kind: 'weekend' } : { kind: 'over', label: 'No classes', title: 'Classes have not started', text: '' };
   else if (iso >= TERM.next) off = { kind: 'new', label: `After ${TERM.name}`, title: 'A new semester has started', text: `This timetable is for ${TERM.name}.` };
   else if (iso > TERM.end) {
     const practical = notes.find(x => x[2] === 'Practical exams');
     off = practical ? { kind: 'exam', label: 'Exams', title: 'Practical exams', text: `They run until ${longDate(fromIso(practical[1]))}. Check your exam timetable for your slot.` }
       : iso >= TERM.exams && iso < TERM.results ? { kind: 'exam', label: 'Exams', title: 'End semester exams', text: `They ${iso === TERM.exams ? 'start today' : `started on ${longDate(fromIso(TERM.exams))}`}. Check your exam timetable for your papers.` }
-      : { kind: 'over', label: 'No classes', title: `${TERM.name} classes are over`, text: iso < TERM.exams ? `End semester exams start on ${longDate(fromIso(TERM.exams))}.` : `The next semester starts on ${longDate(fromIso(TERM.next))}.` };
+      : { kind: 'over', label: 'No classes', title: `${TERM.name} classes are over`, text: iso < TERM.exams ? examLine(d, 30) : `The next semester starts on ${longDate(fromIso(TERM.next))}.` };
   } else if (weekend) off = { kind: 'weekend' };
   return { off, holiday, notes };
 }
 
-// Every dated entry that has not finished, in date order
-function calendarList(today) {
+// Entries that have not finished, in date order: the holiday list, or the academic calendar with its breaks
+function calendarList(today, section) {
   const iso = isoDay(today);
-  return [...Object.entries(HOLIDAYS).map(([d, name]) => [d, d, name, 'holiday']), ...BREAKS.map(b => [...b, 'holiday']), ...DATES]
-    .filter(x => x[1] >= iso).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  const all = section === 'holidays' ? Object.entries(HOLIDAYS).map(([d, name]) => [d, d, name, 'holiday']) : [...BREAKS.map(b => [...b, 'holiday']), ...DATES];
+  return all.filter(x => x[1] >= iso).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 }
 </script>
 <script>
@@ -3850,8 +3953,28 @@ function dayRows(day) {
       i = j;
     }
   }
-  return rows;
+  return ownBreaks(rows);
 }
+// Only the breaks between this student's own classes, with longer gaps shown as free time
+function ownBreaks(rows) {
+  const classes = rows.filter(r => r.cell), out = [], edge = (r, i) => r.label.split('–')[i].trim();
+  classes.forEach((c, n) => {
+    out.push(c);
+    const next = classes[n + 1];
+    if (!next) return;
+    const breaks = rows.filter(r => r.pause && r.start >= c.end && r.end <= next.start), lunch = breaks.find(r => r.lunch);
+    const stops = lunch ? [c, lunch, next] : [c, next];
+    for (let k = 1; k < stops.length; k++) {
+      const a = stops[k - 1], b = stops[k];
+      if (b.start - a.end >= 45) out.push({ pause: 'Free', free: true, until: edge(b, 0), start: a.end, end: b.start, label: `${edge(a, 1)} – ${edge(b, 0)}` });
+      else out.push(...breaks.filter(r => !r.lunch && r.start >= a.end && r.end <= b.start));
+      if (b === lunch) out.push(lunch);
+    }
+  });
+  return out;
+}
+const subjectOf = c => subjectFullNames[c.title] || c.title;
+const placeOf = c => [c.room && `Room ${c.room}`, profFullNames[c.prof] || c.prof].filter(Boolean).join(' · ');
 
 // The date a day button stands for: this week's, or the coming week's from Saturday on, so Monday is always the next one to plan for
 function dateOf(day) {
@@ -3866,10 +3989,16 @@ function nextClassDay(d) {
   }
   return null;
 }
-const backLine = d => { const x = nextClassDay(d); return x ? `${isoDay(x) === TERM.start ? 'Classes start' : 'Classes are back'} on ${weekdayOf(x)}, ${longDate(x)}.` : ''; };
+const firstTime = x => dayRows(WEEK[x.getDay()]).find(r => r.cell).label.split('–')[0].trim();
+const isTomorrow = x => isoDay(x) === isoDay(addDays(new Date(), 1));
+const whenLine = x => `${isTomorrow(x) ? 'tomorrow' : `on ${weekdayOf(x)}, ${longDate(x)}`} at ${firstTime(x)}`;
+// In an exam week the usual classes may not run, so those lines point to the exam timetable and not to a class
+const examWeek = x => !!x && calendarDay(x).notes.some(n => n[4]);
+const examWeekLine = d => `${examLine(d, 3) || 'Mid semester exams are on.'} Check your exam timetable.`;
+const backLine = d => { const x = nextClassDay(d); return x ? `${isoDay(x) === TERM.start ? 'Classes start' : 'Classes are back'} ${whenLine(x)}.` : ''; };
 const noteRow = x => {
-  const [from, , name, type, open] = x;
-  return `<li class="${type}"><b>${esc(name)}</b><span>${dateRange(x)}${open && from <= isoDay(new Date()) ? '. Check your exam timetable' : ''}</span></li>`;
+  const [, , name, type] = x;
+  return `<li class="${type}"><b>${esc(name)}</b><span>${dateRange(x)}</span></li>`;
 };
 let usualFor = ''; // the day off whose usual classes the student asked to see
 
@@ -3895,20 +4024,20 @@ renderMobileCards = function () {
   const edge = (r, i) => r.label.split('–')[i].trim();
   put($('day-span'), shut ? off.label : classes.length ? `${classes.length} ${classes.length === 1 ? 'class' : 'classes'}, ${edge(classes[0], 0)} to ${edge(classes[classes.length - 1], 1)}` : 'No classes');
 
-  // What else is on that day, and the next date to know about
-  const items = [...(holiday && !(off && off.kind === 'holiday') ? [[isoDay(date), isoDay(date), holiday, 'holiday']] : []), ...notes.filter(x => !off || x[2] !== off.title)];
+  // What else is on that day
+  const items = [...(holiday && !(off && off.kind === 'holiday') ? [[isoDay(date), isoDay(date), holiday, 'holiday']] : []), ...(isoDay(date) === isoDay(new Date()) ? [] /* today's are in the header */ : notes.filter(x => !off || x[2] !== off.title))];
   $('day-notes').innerHTML = items.map(noteRow).join('');
   $('day-notes').hidden = !items.length;
-  const soon = calendarList(new Date()).find(x => x[0] > isoDay(new Date()));
-  $('soon').hidden = !soon;
-  if (soon) put($('soon-text'), `${soon[2]}, ${fromIso(soon[0]).toLocaleDateString('en-GB', { weekday: 'short' })} ${shortDate(fromIso(soon[0]))}`);
+  $('notes-title').hidden = !items.some(x => x[3] !== 'holiday');
+  put($('notes-title'), `Academic calendar, ${shortDate(date)}`);
 
   const box = $('mobile-cards-view');
-  if (currentDay === 'Saturday') {
+  if (currentDay === 'Saturday' && !shut) {
     const name = loggedInStudent ? getFirstName(loggedInStudent.name) : 'Jordan';
-    const next = nextClassDay(date), bell = next && (next.getDay() === 1 ? 'Monday at 8:00 AM sharp' : `${weekdayOf(next)}, ${longDate(next)}`);
+    const next = nextClassDay(date), exams = examLine(date, 3);
+    const bell = next && !examWeek(next) && `${isoDay(next) === isoDay(addDays(date, 2)) ? 'Monday' : `${weekdayOf(next)}, ${longDate(next)}`} at ${firstTime(next)} sharp`;
     box.innerHTML = `<article class="saturday"><img src="${SATURDAY_PHOTO}" alt="Lightning McQueen"><div><h3>Radiator Springs pit stop!</h3>
-      <p>Ka-chow! Pit stop day, Engineer <b>${esc(name)}</b>! Even a 7-time Piston Cup champion needs an oil change and a fresh set of tires. No lectures today. ${bell ? `We're back on the track on <b>${bell}</b>.` : ''}</p></div></article>`;
+      <p>Ka-chow! Pit stop day, Engineer <b>${esc(name)}</b>! Even a 7-time Piston Cup champion needs an oil change and a fresh set of tires. ${exams ? `But keep the notebooks close: ${exams} Good luck! ` : ''}No lectures today. ${bell ? `We're back on the track on <b>${bell}</b>.` : ''}</p></div></article>`;
     return;
   }
   const open = usualFor === isoDay(date);
@@ -3925,7 +4054,7 @@ renderMobileCards = function () {
     if (r.pause) {
       const el = document.createElement('div');
       el.className = `pause${r.lunch ? ' lunch' : ''}`;
-      el.innerHTML = `<span>${from}</span><span>${r.pause}${r.lunch ? '' : `, ${r.end - r.start} min`}</span>`;
+      el.innerHTML = `<span>${from}</span><span>${r.pause}${r.free ? ` until ${r.until}` : r.lunch ? '' : `, ${r.end - r.start} min`}</span>`;
       return el;
     }
     const c = r.cell, title = subjectFullNames[c.title] || c.title, prof = profFullNames[c.prof] || c.prof || '';
@@ -4026,16 +4155,46 @@ updateLiveClockEngine = function () {
   put($('now-kicker'), split && split[1] === 'NOW' ? 'Happening now' : greeting);
   put($('now-title'), sentenceCase(split ? split[2] : plain, split && split[1] === 'NOW'));
   put($('now-sub'), $('live-subtext').textContent);
-  const { off, holiday } = calendarDay(new Date());
+  const { off, holiday, notes } = calendarDay(new Date());
+  // Today's lines from the academic calendar, whichever day is open below
+  const lines = notes.filter(x => !off || x[2] !== off.title).map(x => `<li>${esc(x[2])}${x[0] === x[1] ? '' : `<small>${dateRange(x)}${x[4] ? '. Check your exam timetable' : ''}</small>`}</li>`).join('');
+  if ($('today-academic').lastChild.innerHTML !== lines) $('today-academic').lastChild.innerHTML = lines;
+  $('today-academic').hidden = !lines;
   if (off) { // a day off replaces the class status
     $('live-next-container').style.display = $('live-progress-container').style.display = 'none';
     if (off.kind === 'weekend') {
-      const back = backLine(new Date());
+      const now = new Date(), back = examWeek(nextClassDay(now)) ? examWeekLine(now) : backLine(now);
       put($('now-sub'), `${holiday ? `It's ${holiday}. ` : ''}No lectures today. ${back}`.trim());
     } else {
       put($('now-kicker'), off.kind === 'holiday' ? 'Holiday today' : greeting);
       put($('now-title'), off.title);
       put($('now-sub'), [holiday && off.kind !== 'holiday' && `It's ${holiday}.`, off.kind !== 'new' && 'No classes today.', off.text, backLine(new Date())].filter(Boolean).join(' '));
+    }
+  }
+  if (!off) { // after the student's own last class, say when the next one really is
+    const now = new Date(), rows = dayRows(WEEK[now.getDay()]), classes = rows.filter(r => r.cell), m = minutes();
+    if (!classes.length || m >= classes[classes.length - 1].end) {
+      const next = nextClassDay(now), after = calendarDay(addDays(now, 1)).off;
+      $('live-next-container').style.display = $('live-progress-container').style.display = 'none';
+      put($('now-kicker'), greeting);
+      put($('now-title'), classes.length ? 'All classes completed today' : 'No classes today');
+      put($('now-sub'), [after && after.kind === 'holiday' && `Tomorrow is a holiday for ${after.title}.`, examWeek(next) ? examWeekLine(now) : next ? `Your next class is ${whenLine(next)}.` : `That was the last day of ${TERM.name} classes. ${examLine(now, 3)}`].filter(Boolean).join(' '));
+    } else {
+      const on = rows.find(r => m >= r.start && m < r.end), next = classes.find(r => r.start > m), starts = next && next.label.split('–')[0].trim();
+      $('live-next-container').style.display = next ? 'flex' : 'none';
+      if (next) {
+        put($('live-next-headline'), `${subjectOf(next.cell)} (${next.label})`);
+        put($('live-next-subtext'), placeOf(next.cell));
+      }
+      if (on && on.cell) put($('now-sub'), [placeOf(on.cell), on.label].filter(Boolean).join(' · '));
+      else if (m < classes[0].start) {
+        put($('now-title'), `${classes.length === 1 ? 'Your class starts' : 'Classes start'} at ${starts}`);
+        put($('now-sub'), `You have ${classes.length} ${classes.length === 1 ? 'class' : 'classes'} today, ending at ${classes[classes.length - 1].label.split('–')[1].trim()}.`);
+      } else if (!on || on.free) {
+        put($('now-kicker'), greeting);
+        put($('now-title'), on ? `Free until ${on.until}` : `Next class at ${starts}`);
+        put($('now-sub'), on ? 'You have no class at this time.' : 'Time to get to your next class.');
+      }
     }
   }
   const stamp = `${new Date().toDateString()} ${minutes()}`;
@@ -4056,24 +4215,81 @@ const baseUI = updateAppUI;
 updateAppUI = function () { baseUI(); drawSky(); };
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateLiveClockEngine(); fetchCampusWeather(); } });
-// The full list of holidays, exams and other dates still to come
-$('soon').onclick = () => {
-  const groups = new Map(), month = d => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-  const today = new Date(), at = iso => fromIso(iso < isoDay(today) ? isoDay(today) : iso);
-  const add = (d, row) => groups.set(month(d), (groups.get(month(d)) || '') + row);
-  for (const x of calendarList(today)) {
-    const a = fromIso(x[0]);
-    add(at(x[0]), `<li class="${x[3]}"><time>${a.getDate()}<small>${a.toLocaleDateString('en-GB', { weekday: 'short' })}</small></time><div><b>${esc(x[2])}</b>${x[0] !== x[1] ? `<span>${dateRange(x)}</span>` : ''}</div></li>`);
+// Everything still to come, in two sections: holidays, and the academic calendar
+function showSection(section) {
+  const groups = new Map(), month = d => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), today = isoDay(new Date());
+  const add = (name, row) => groups.set(name, (groups.get(name) || '') + row);
+  for (const x of calendarList(new Date(), section)) {
+    const a = fromIso(x[0]), on = x[0] <= today; // already started, or today
+    add(on ? 'Today' : month(a), `<li class="${x[3]}"><time>${on ? 'Now' : `${a.getDate()}<small>${weekdayOf(a).slice(0, 3)}</small>`}</time><div><b>${esc(x[2])}</b>${x[0] !== x[1] ? `<span>${dateRange(x)}</span>` : ''}</div></li>`);
   }
-  for (const [m, when, name] of MONTH_DATES) if (groups.has(month(fromIso(`${m}-01`)))) add(fromIso(`${m}-01`), `<li class="event"><time></time><div><b>${esc(name)}</b><span>${when}, date not given yet</span></div></li>`);
-  $('calendar-list').innerHTML = [...groups].map(([name, rows]) => `<section><h3>${name}</h3><ul>${rows}</ul></section>`).join('');
-  $('calendar-modal').classList.add('active');
+  if (section === 'academic') for (const [m, when, name] of MONTH_DATES) {
+    const at = month(fromIso(`${m}-01`));
+    if (groups.has(at)) add(at, `<li class="event"><time></time><div><b>${esc(name)}</b><span>${when}, date not given yet</span></div></li>`);
+  }
+  $('calendar-list').innerHTML = [...groups].map(([name, rows]) => `<section><h3>${name}</h3><ul>${rows}</ul></section>`).join('') || '<p>No more dates for now.</p>';
+  for (const s of ['holidays', 'academic']) $(`tab-${s}`).setAttribute('aria-selected', s === section);
+  $('calendar-list').setAttribute('aria-labelledby', `tab-${section}`);
   $('calendar-modal').querySelector('.modal-sheet').scrollTop = 0;
-};
+}
+for (const s of ['holidays', 'academic']) $(`tab-${s}`).onclick = () => showSection(s);
+$('open-dates').onclick = () => { $('calendar-modal').classList.add('active'); showSection('holidays'); };
 const closeCalendar = () => $('calendar-modal').classList.remove('active');
 $('calendar-modal').onclick = e => { if (e.target === $('calendar-modal') || e.target.closest('.sheet-close-btn')) closeCalendar(); };
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCalendar(); closeModal(); closeCreatorQueryModal(); } });
+// 80% attendance: this student's own classes from the first to the last day of term, counted subject by subject.
+// Minors, holidays and the mid semester exam week are left out. A two-hour lab is one class.
+const KEEP = 80;
+const isLab = s => !!s.cell.isLab && s.cell.type !== 'open';
+function termClasses() {
+  const subjects = new Map(), now = new Date(), today = isoDay(now), last = fromIso(TERM.end);
+  for (let d = fromIso(TERM.start); d <= last; d = addDays(d, 1)) {
+    if (calendarDay(d).off || examWeek(d)) continue;
+    for (const { cell, end } of dayRows(WEEK[d.getDay()])) {
+      if (!cell || cell.type === 'minor' || cell.type === 'activity') continue;
+      const key = cell.code || cell.title;
+      if (!subjects.has(key)) subjects.set(key, { cell, total: 0, left: 0, days: new Set() });
+      const s = subjects.get(key), date = isoDay(d);
+      s.total++;
+      s.days.add(d.getDay());
+      if (date > today || (date === today && end > minutes())) s.left++;
+    }
+  }
+  return [...subjects.values()].map(s => ({ ...s, attend: Math.ceil(s.total * KEEP / 100), miss: s.total - Math.ceil(s.total * KEEP / 100) }))
+    .sort((a, b) => isLab(a) - isLab(b) || subjectOf(a.cell).localeCompare(subjectOf(b.cell)));
+}
+// The cat is fetched once, when the app is open and idle, and the same picture stays in the page.
+// So it is ready before the first opening and never loads or restarts again. It fades in if it is late.
+const cat = $('skip-cat');
+function loadCat() {
+  if (cat.src && !(cat.complete && !cat.naturalWidth)) return; // loaded or on its way; a failed one is tried again
+  cat.src = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'scuba-cat-still.webp' : 'scuba-cat.webp';
+}
+cat.onload = cat.onerror = () => cat.classList.add('ready');
+const whenIdle = window.requestIdleCallback || (f => setTimeout(f, 600));
+if (document.readyState === 'complete') whenIdle(loadCat);
+else addEventListener('load', () => whenIdle(loadCat));
+// The list changes only with the profile or the time of day, so opening it again costs nothing
+let listFor = '';
+function showAttendance() {
+  loadCat();
+  const key = [isoDay(new Date()), minutes(), $('div-select').value, $('group-select').value, studentElectives].join();
+  if (key !== listFor) { fillAttendance(); listFor = key; }
+  $('attendance-modal').classList.add('active');
+  $('attendance-modal').querySelector('.modal-sheet').scrollTop = 0;
+}
+function fillAttendance() {
+  const all = termClasses(), started = isoDay(new Date()) >= TERM.start;
+  const row = s => `<li style="${tint(s.cell)}"><div><b>${esc(subjectOf(s.cell))}</b><span>Attend at least ${s.attend} of ${s.total}${s.cell.type === 'open' ? ', each 2-hour slot is one class' : ''}</span><span>${[...s.days].sort().map(d => WEEK[d].slice(0, 3)).join(', ')}${started && s.left ? ` · ${s.left} still to come` : ''}</span></div><p>Can skip<strong>${s.miss}</strong></p></li>`;
+  const part = (name, rows) => rows.length ? `<section><h3>${name}</h3><ul>${rows.map(row).join('')}</ul></section>` : '';
+  $('attendance-list').innerHTML = `${part('Lectures', all.filter(s => !isLab(s)))}${part('Labs, each 2-hour lab is one class', all.filter(isLab))}
+    <p class="basis">Counted from your timetable and the university calendar, ${shortDate(fromIso(TERM.start))} to ${shortDate(fromIso(TERM.end))}. Holidays, the week of the mid semester exams, minors and the library hour are not counted. If classes are cancelled, you can skip fewer, so keep one or two spare.</p>`;
+}
+$('open-attendance').onclick = showAttendance;
+const closeAttendance = () => $('attendance-modal').classList.remove('active');
+$('attendance-modal').onclick = e => { if (e.target === $('attendance-modal') || e.target.closest('.sheet-close-btn')) closeAttendance(); };
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAttendance(); closeCalendar(); closeModal(); closeCreatorQueryModal(); } });
 showWeather();
 }
 </script>
